@@ -431,3 +431,34 @@ nextButton.addEventListener("click", () => {
   setStatus("Looking for someone…");
   socket.emit("next");
 });
+
+const turnSupportButton = document.getElementById("turnSupportButton");
+const turnModal = document.getElementById("turnModal");
+const saveTurnButton = document.getElementById("saveTurnButton");
+const closeTurnButton = document.getElementById("closeTurnButton");
+const turnUrlInput = document.getElementById("turnUrl");
+const turnUserInput = document.getElementById("turnUser");
+const turnPassInput = document.getElementById("turnPass");
+
+turnSupportButton.addEventListener("click", () => {
+  turnModal.hidden = false;
+});
+
+closeTurnButton.addEventListener("click", () => {
+  turnModal.hidden = true;
+});
+
+saveTurnButton.addEventListener("click", () => {
+  const url = turnUrlInput.value.trim();
+  const username = turnUserInput.value.trim();
+  const credential = turnPassInput.value.trim();
+  if (url) {
+    rtcConfiguration.iceServers = [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: url, username, credential }
+    ];
+  }
+  turnModal.hidden = true;
+  setStatus("TURN configuration updated");
+});
+

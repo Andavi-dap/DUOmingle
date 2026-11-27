@@ -86,6 +86,19 @@
           </div>
           <span class="video-label">You</span>
         </div>
+        <div id="turnModal" class="turn-modal" hidden>
+          <div class="turn-modal-content">
+            <h3>TURN Server Configuration</h3>
+            <p>Enter TURN server URL, username, and credential for strict networks.</p>
+            <input id="turnUrl" type="text" placeholder="turn:your-turn-server.com:3478">
+            <input id="turnUser" type="text" placeholder="Username">
+            <input id="turnPass" type="password" placeholder="Password">
+            <div class="turn-actions">
+              <button id="saveTurnButton" class="button button-primary" type="button">Save</button>
+              <button id="closeTurnButton" class="button button-secondary" type="button">Close</button>
+            </div>
+          </div>
+        </div>
         <div id="errorMessage" class="error-message" role="alert" hidden></div>
       </section>
 
@@ -104,6 +117,12 @@
               <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
             <span>Mic</span>
+          </button>
+          <button id="turnSupportButton" class="button button-control" type="button" aria-label="Configure TURN server">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8Zm1-13h-2v6h6v-2h-4Z" fill="currentColor"/>
+            </svg>
+            <span>TURN</span>
           </button>
           <button id="nextButton" class="button button-next" type="button" disabled>
             <span>Next</span>
